@@ -1,0 +1,37 @@
+group	project	file	phospho_enrichment	labelling	n_ms2	n_nucleobase_spectra	id_rate_all	id_rate_nucleobase	id_rate_no_nucleobase	id_rate_expected_nucleobase
+contaminated	PXD052300	1227MT16plexPhosphofractions.mzML	1	TMTpro	1668	82	0.0989	0.0854	0.0996	0.0949
+contaminated	PXD052300	1227MT16plexfractions.mzML	1	TMTpro	1685	468	0.2303	0.1667	0.2547	0.2571
+contaminated	PXD035256	Lysate_U87_3_F4.mgf	0	none	11169	726	0.1829	0.1680	0.1840	0.2280
+contaminated	PXD072006	CE3_2024Jan30_Jelinek_P23193_PO3_Fr.mzML	1	TMTpro	934	262	0.5364	0.5420	0.5342	0.5481
+contaminated	PXD023674	Katy_phospho_3b_R.raw.-1.mgf	1	none	6097	5624	0.2546	0.2342	0.4968	0.6306
+contaminated	PXD023674	Katy_phospho__2a_R.raw.-1.mgf	1	none	6390	6032	0.2330	0.2163	0.5140	0.6279
+contaminated	PXD021039	R16058_15_M2.mgf	0	none	10854	2919	0.0885	0.0264	0.1114	0.0766
+contaminated	PXD021039	R16058_15_M1.mgf	0	none	4686	1055	0.1283	0.0863	0.1405	0.0956
+contaminated	PXD033710	1022_F1S1_6ug_HIEC_R3-6CVs_540-661mz_CV-35-43-51-59-67-75.mgf	0	none	6222	90	0.4264	0.1333	0.4307	0.4260
+contaminated	PXD034105	QE1_Ateeq_Exp1_Sample19_R.raw.-1.mgf	1	none	10276	8672	0.3348	0.3164	0.4339	0.5528
+contaminated	PXD034105	QE1_Ateeq_Exp1_Sample18_R.raw.-1.mgf	1	none	10095	8472	0.3300	0.3091	0.4387	0.5539
+contaminated	PXD055857	20200115_HD_IN_Phospho2R.mzML	1	none	1952	1159	0.8519	0.8559	0.8462	0.9120
+contaminated	PXD015943	61caa4abd7fc8222___b1790p079_PP1_NTERA_AZD5363_r1.raw.-1.mgf	1	none	2453	1448	0.3428	0.2977	0.4080	0.4936
+contaminated	PXD015943	65563538acf34a7e___b1790p087_MCF7_DMSO_PP2_r1.raw.-1.mgf	1	none	2990	2368	0.3107	0.2783	0.4341	0.5052
+contaminated	PXD069360	24NP13410001.mgf	0	none	1342	19	0.3696	0.2632	0.3711	0.3073
+contaminated	PXD033369	20220108_EX1_UM5_Bauza001_SA_EXT02_PCSK1_Cl1_KO_ER_6_3_rep_uncalibrated.mgf	0	none	1182	61	0.1574	0.3770	0.1454	0.3370
+contaminated	PXD033369	20220108_EX1_UM5_Bauza001_SA_EXT02_DPP4_Cl5_KO_ENR_17_2_uncalibrated.mgf	0	none	866	49	0.0820	0.1224	0.0796	0.1436
+contaminated	PXD036323	Mashid_phospho_deglyco_05032_Mahshid.mzML	1	TMT	253	3	0.0593	0.3333	0.0560	0.0704
+contaminated	PXD036323	Mashid_phospho_deglyco_05034_Mahshid.mzML	1	TMT	256	34	0.0781	0.0000	0.0901	0.0797
+contaminated	PXD048033	F026829.mgf	0	none	3560	98	0.0919	0.0204	0.0939	0.0753
+clean	PXD083239	02152024_MCL1_c007_2.mzML	1	none	2007	0	0.3901		0.3901	
+clean	PXD069212	01_TK_iST-BCT_Hu_Plasma_DIA_30min_Source-4.mzML	0	none	1157	0	0.0035		0.0035	
+clean	PXD075199	5646_P065443_15SPD_FMS-35-45-55-65-75_R1.mzML	0	none	1316	1	0.3693	0.0000	0.3696	0.2759
+clean	PXD065571	20241209_Exploris_TS25_CheesemanLab_12_08_ES_87.mzML	1	none	875	0	0.0606		0.0606	
+clean	PXD014648	Nblastoma_100nM_Phospho_FAIMS_180min_FN04_C2_111420_CV-35.0_MXFiltered_003.mgf	1	none	9463	3	0.0013	0.0000	0.0013	0.0000
+clean	PXD043837	DNAJA2_wt_01.mgf	0	none	3843	0	0.0872		0.0872	
+clean	PXD038664	21-PEP-2532.mgf	0	none	2178	0	0.0000		0.0000	
+clean	PXD047899	CHIR_dRRM_1.mgf	0	none	6826	0	0.2600		0.2600	
+clean	PXD021194	20180601_SherrattM_MO_27.rawFull_Skin_27.mzid_20180601_SherrattM_MO_27.raw_Full_Skin_27.MGF	0	none	5228	0	0.9795		0.9795	
+clean	PXD004789	SW480_cyt_As2O3_3a.mgf	0	none	6872	0	0.7787		0.7787	
+clean	PXD035256	Lysate_H4_3_F4.mgf	0	none	1475	0	0.5763		0.5763	
+clean	PXD044328	20220702_hjk_KLT_Med_CKM_dsbu_RT190_inj3ot12_F6.mzML	0	none	655	0	0.0305		0.0305	
+clean	PXD032760	QEHFX2_00873_LES.mgf	1	TMT	1669	0	0.1666		0.1666	
+clean	PXD010637	Sweat_Glands_Synthetic_Peptides.mzML	0	none	1961	0	0.3682		0.3682	
+clean	PXD044801	20230220_ZKhan_sample_DP.mgf	0	none	11132	7	0.0018	0.0000	0.0018	0.0000
+clean	PXD019334	20181011_IDA_CM_POOL_1_2_3_4_C18_15cm_150min_5uLmin_5-30B_4uLiny_0.05_10__MGFPeaklist.mgf	0	none	9818	2	0.2409	0.0000	0.2409	0.1937
