@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- The estimated loss is reported as a range. The lower end (`estimated_loss_rescored`) uses the dose-response
+  measured after Percolator-type rescoring (mokapot; 10-30 % -> 0.97, >=30 % -> 0.65). The upper end
+  (`estimated_loss`, unchanged) uses target-decoy competition on the Sage hyperscore. Command line, TSV and
+  desktop application show both ends, with a note that losses before the spectra are recorded are not included.
+- SEVERE advice: Percolator-type rescoring recovers part of the affected spectra.
+
 ## 0.3.0 (2026-11-16)
 - Desktop application (`nucleoqc-gui`, `nucleoqc --gui` or `python -m nucleoqc.gui`): add files, folders or PRIDE
   projects, run the QC, colour-coded results with per-file advice, TSV and PNG export, quick guide, About and

@@ -69,8 +69,8 @@ nucleoqc PXD023674 --max-files 3          # public PRIDE files, read without dow
 Real output of `nucleoqc PXD023674 --max-files 2` (a public phosphoproteome):
 
 ```
-SEVERE         Katy_phospho_1a_R.raw.-1.mgf                  nb10  92.7 %  nb2  97.6 %  estimated loss ~53.8 %  PRIDE percentile 100  type (tentative): RNA
-SEVERE         Katy_phospho__4d_R.raw.-1.mgf                 nb10  90.3 %  nb2  97.2 %  estimated loss ~51.5 %  PRIDE percentile 100  type (tentative): RNA
+SEVERE         Katy_phospho_1a_R.raw.-1.mgf                  nb10  92.7 %  nb2  97.6 %  estimated loss 28.7-53.8 %  PRIDE percentile 100  type (tentative): RNA
+SEVERE         Katy_phospho__4d_R.raw.-1.mgf                 nb10  90.3 %  nb2  97.2 %  estimated loss 27.1-51.5 %  PRIDE percentile 100  type (tentative): RNA
 ```
 
 The exit code is 1 if any file is SEVERE (useful in pipelines), 0 otherwise, and 2 if there was nothing to evaluate.
@@ -84,7 +84,8 @@ Input: uncompressed MGF or mzML (centroid or profile; zlib yes, numpress no). Co
 | `verdict` | CLEAN < 1 % ≤ MILD < 5 % ≤ MODERATE < 20 % ≤ SEVERE (by nb10), or NOT EVALUABLE |
 | `nb10` | fraction of MS2 spectra in which adenine or guanine reaches ≥10 % of the base peak (±5 mDa after recalibration) |
 | `nb30`, `nb2` | the same with 30 % and 2 % thresholds |
-| `estimated_loss` | approximate fraction of identifications lost (see below) |
+| `estimated_loss` | approximate fraction of identifications lost without rescoring: upper end of the reported range (see below) |
+| `estimated_loss_rescored` | the same for pipelines with Percolator-type rescoring: lower end of the range |
 | `pride_percentile` | fraction of PRIDE projects (random atlas, n = 406) with a lower nb10 |
 | `type`, `rna_fragments`, `dna_fragments` | tentative call: RNA / DNA / mixed / undetermined, from nucleotide fragments specific to each |
 | `A2 G2 C2 U2 ribose2` | fraction of MS2 spectra with each ion ≥2 % of the base peak |
@@ -93,17 +94,19 @@ Input: uncompressed MGF or mzML (centroid or profile; zlib yes, numpress no). Co
 
 **Why adenine and guanine.** On fragmentation, nucleic acids release protonated purines far more readily than pyrimidines. In 38 searched PRIDE files, adenine and guanine appeared in a median 35 % and 33 % of MS2 spectra of contaminated files (≤0.06 % in clean files); cytosine was about seven times weaker and free uracil and thymine did not exceed chance; adding them would add a median 0.6 % of spectra. Cytosine and uracil ions (112.05, 113.03) also lie below the 120 Th first mass used in many acquisitions (12 of those 38 files).
 
-**RNA or DNA.** Nucleoside-monophosphate fragments (−H₂O) that only one type can produce: GMP, CMP, UMP for RNA (346.055, 306.049, 307.033) and dAMP, dCMP, dTMP for DNA (314.065, 290.054, 305.053). A type is called when one class is at least twice as frequent as the other and present in ≥0.5 % of MS2 spectra. AMP−H₂O (330.060) is not used because dGMP has the same formula. In 38 files: RNA in 9, DNA in 1, mixed in 2, undetermined in 8 contaminated files, and undetermined in all 18 clean files. The call is a threshold rule on fragment signatures and has not been checked against samples of known composition; treat it as indicative.
+**RNA or DNA.** Nucleoside-monophosphate fragments (−H₂O) that only one type can produce: GMP, CMP, UMP for RNA (346.055, 306.049, 307.033) and dAMP, dCMP, dTMP for DNA (314.065, 290.054, 305.053). A type is called when one class is at least twice as frequent as the other and present in ≥0.5 % of MS2 spectra. AMP−H₂O (330.060) is not used because dGMP has the same formula. In 38 files: RNA in 9, DNA in 1, mixed in 2, undetermined in 8 contaminated files, and undetermined in all 18 clean files. The call is a threshold rule on fragment signatures. In 44 PRIDE projects whose nucleic acid is known by design it never returned the opposite type and was correct in all 9 files with nb10 ≥ 10 %, but it was usually undetermined below about 5 % and the correct calls at high contamination come from one project per type; treat it as indicative.
 
 **Validity.** A file is NOT EVALUABLE when its MS2 spectra do not record m/z < 136, or when they are low-resolution: then adenine (136.0618) cannot be told from the tyrosine immonium ion (136.0757). The test requires ≥70 % of five reference ions (L/I, H, F immonium; K and R y₁) within ±5 mDa, which excludes ion-trap MS2.
 
 **Estimated loss.** Uses the dose-response measured with Sage in 18 contaminated PRIDE files, comparing spectra with nucleobase against control spectra (nucleobase < 0.1 % of base peak) in the same file and the same 20 Th precursor window: 0.70 of the expected rate for nucleobase 10–30 % of base peak, 0.38 for ≥30 %, no appreciable loss below 10 %. The estimate is Σ fraction × (1 − ratio). It assumes that, without contamination, every intensity band would be identified at the same rate as the rest of the file, and it uses unadjusted ratios: most of the association coincides with weaker precursors (matched on precursor intensity, the ratio was 0.81–0.90 instead of 0.39), and model-adjusted deficits are about half. Read it as an approximate deficit, not as identifications a cleaner sample would certainly recover.
 
+The loss is reported as a range. The upper end uses the ratios above, from target–decoy competition on the Sage hyperscore without rescoring. The lower end uses the ratios measured after rescoring the same searches with mokapot, an implementation of the Percolator algorithm: 0.97 for 10–30 % and 0.65 for ≥30 %. With the authors' own MaxQuant/Andromeda identifications in an independent controlled data set (PXD008289), the ratios were similar (1.00 and 0.68). Neither end counts losses that happen before the spectra are recorded. In that data set, nuclease digestion plus precipitation raised identifications far more than the within-file deficit explains, so for enrichment workflows the range is a lower bound of the total cost.
+
 **Partial reading.** Three 4 MB chunks (25, 50, 75 % of the file) were compared with 14 whole files: same contaminated/clean status in 14 of 14, same verdict in 13 of 14 (Spearman 0.996), but high nb10 values can be somewhat higher than the whole-run value. Use `--whole` for local files when the exact figure matters.
 
 ## Validation
 
-- **Unit tests** (`pytest tests`, 19 tests) with synthetic spectra: Tyr immonium is not counted as adenine; low-resolution files and files without low masses are rejected; recalibration; loss estimate; RNA/DNA call; the most intense peak within the tolerance is used; MS3 scans are not read as MS2; MGF/mzML readers, including chunks that cut spectra.
+- **Unit tests** (`pytest tests`, 20 tests) with synthetic spectra: Tyr immonium is not counted as adenine; low-resolution files and files without low masses are rejected; recalibration; loss estimate and its range; RNA/DNA call; the most intense peak within the tolerance is used; MS3 scans are not read as MS2; MGF/mzML readers, including chunks that cut spectra.
 - **Reproduces the atlas** ([validation/validate.py](validation/validate.py), [results](validation/validation_results.txt)): 16 random PRIDE files re-downloaded and re-measured; nb10 within 0.005 points and same verdict in 16 of 16.
 - **Independent validation** ([paper/validation_independent.py](paper/validation_independent.py), [paper/validation_extended.py](paper/validation_extended.py), [paper/nucleoqc_calibration.py](paper/nucleoqc_calibration.py)): 44 files from projects never used for calibration; 33 with a valid search (24 contaminated from 22 projects, 9 clean; 12 species). The loss was estimated before searching with Sage.
 

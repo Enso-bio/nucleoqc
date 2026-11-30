@@ -41,6 +41,16 @@ def test_contaminated_and_loss():
     assert abs(r['estimated_loss'] - 0.5 * (1 - 0.70)) < 1e-9 and r['nb30'] == 0
 
 
+def test_loss_range():
+    r = metrics.measure(batch(frac=0.5, level=0.5))
+    assert abs(r['estimated_loss_rescored'] - 0.5 * (1 - 0.65)) < 1e-9
+    assert r['estimated_loss_rescored'] <= r['estimated_loss']
+    assert metrics.loss_range(r) == '17.5-31.0 %'
+    r = metrics.measure(batch(frac=0.5, level=0.15))
+    assert abs(r['estimated_loss_rescored'] - 0.5 * (1 - 0.97)) < 1e-9
+    assert metrics.loss_range(metrics.measure(batch())) == '0.0-0.0 %'
+
+
 def test_guanine_counts():
     r = metrics.measure(batch(frac=0.1, level=0.5, base=metrics.GUANINE))
     assert abs(r['nb10'] - 0.1) < 1e-9 and r['verdict'] == 'MODERATE'

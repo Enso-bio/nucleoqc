@@ -282,7 +282,7 @@ class App(tk.Tk):
         tf = tk.Frame(c3, bg='white'); tf.pack(fill='both', expand=True, pady=(4, 0))
         cols = ('file', 'verdict', 'nb10', 'loss', 'pct', 'type', 'source')
         heads = ('File', 'Verdict', 'nb10', 'Est. loss', 'PRIDE pct.', 'RNA/DNA', 'Source')
-        widths = (200, 105, 62, 72, 74, 108, 70)
+        widths = (200, 105, 62, 96, 74, 108, 70)
         self.tree = ttk.Treeview(tf, columns=cols, show='headings', selectmode='browse')
         for c, h, w in zip(cols, heads, widths):
             self.tree.heading(c, text=h, command=lambda c=c: self.sort(c))
@@ -430,7 +430,7 @@ class App(tk.Tk):
         v = r['verdict']
         valid = r.get('valid')
         self.tree.insert('', 'end', iid=str(len(self.results) - 1), tags=(v,), values=(
-            r['file'], v, _pc(r.get('nb10')) if valid else '-', ('~' + _pc(r.get('estimated_loss'))) if valid else '-',
+            r['file'], v, _pc(r.get('nb10')) if valid else '-', metrics.loss_range(r) if valid else '-',
             '%.0f' % (100 * r['pride_percentile']) if valid else '-',
             (r.get('type', '') if v != 'CLEAN' else '') if valid else r.get('reason', '')[:40], r['source']))
 
@@ -471,14 +471,14 @@ class App(tk.Tk):
         p += [(metrics.ADVICE[r['verdict']] + '\n\n', ''),
               ('nb10 ', 'b'), ('%s   ' % _pc(r['nb10']), ''), ('nb30 ', 'b'), ('%s   ' % _pc(r['nb30']), ''),
               ('nb2 ', 'b'), ('%s   ' % _pc(r['nb2']), ''),
-              ('estimated loss ', 'b'), ('~%s   ' % _pc(r['estimated_loss']), ''),
+              ('estimated loss ', 'b'), ('%s   ' % metrics.loss_range(r), ''),
               ('PRIDE percentile ', 'b'), ('%.0f\n' % (100 * r['pride_percentile']), ''),
               ('type (tentative) ', 'b'), ('%s   (RNA fragments %s, DNA fragments %s)\n' % (
                   r['type'], _pc(r['rna_fragments']), _pc(r['dna_fragments'])), ''),
               ('ions >= 2 %% of base peak:  A %s   G %s   C %s   U %s   ribose %s\n' % (
                   _pc(r['A2']), _pc(r['G2']), _pc(r['C2']), _pc(r['U2']), _pc(r['ribose2'])), ''),
               ('%d MS2 spectra read;  mass offset corrected %.1f ppm.  ' % (r['n'], r['ppm']), ''),
-              ('The estimated loss is approximate (dose-response measured with Sage in PRIDE files).', '')]
+              (metrics.LOSS_NOTE, '')]
         self._set_detail(p)
 
     def sort(self, col):

@@ -18,7 +18,7 @@ from . import __version__, reading, metrics
 CITATION = ('Torres Alegre EO, Mora Jimenez DE. Co-isolated nucleic acid in public proteomics data: prevalence, '
             'association with peptide identification, and a quality-control tool. 2026.')
 
-COLS = ['source', 'file', 'verdict', 'nb10', 'nb30', 'nb2', 'estimated_loss', 'pride_percentile', 'n', 'valid',
+COLS = ['source', 'file', 'verdict', 'nb10', 'nb30', 'nb2', 'estimated_loss', 'estimated_loss_rescored', 'pride_percentile', 'n', 'valid',
         'reason', 'type', 'rna_fragments', 'dna_fragments', 'ppm', 'cov136', 'hires', 'A2', 'G2', 'C2', 'U2', 'ribose2']
 
 
@@ -64,8 +64,8 @@ def line(r):
     if not r['valid']:
         return '%-14s %-45s %s' % (r['verdict'], r['file'][:45], r['reason'])
     kind = '' if r['verdict'] == 'CLEAN' else '  type (tentative): %s' % r['type']
-    return ('%-14s %-45s nb10 %s  nb2 %s  estimated loss ~%s  PRIDE percentile %3.0f%s'
-            % (r['verdict'], r['file'][:45], _pc(r['nb10']), _pc(r['nb2']), _pc(r['estimated_loss']).strip(),
+    return ('%-14s %-45s nb10 %s  nb2 %s  estimated loss %s  PRIDE percentile %3.0f%s'
+            % (r['verdict'], r['file'][:45], _pc(r['nb10']), _pc(r['nb2']), metrics.loss_range(r),
                100 * r['pride_percentile'], kind))
 
 
@@ -138,7 +138,7 @@ def main(argv=None):
     print('\n%d files, %d evaluable.' % (len(results), len(v)))
     if worst:
         print('Worst: %s (%s). %s' % (worst['file'], worst['verdict'], metrics.ADVICE[worst['verdict']]))
-        print('The estimated loss applies the dose-response measured with Sage in PRIDE files; it is approximate.')
+        print(metrics.LOSS_NOTE)
     if a.tsv:
         write_tsv(results, a.tsv); print('table: %s' % a.tsv)
     if a.json:
