@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """nucleoqc: detection of co-isolated nucleic acid in proteomics MS2 spectra."""
-__version__ = '0.3.0'
+__version__ = '0.4.0'
 __authors__ = (('Enso Onill Torres Alegre', 'University of Notre Dame'),
                ('Diana E. Mora Jimenez', 'University of Notre Dame'))
 __url__ = 'https://github.com/Enso-bio/nucleoqc'

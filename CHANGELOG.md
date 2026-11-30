@@ -1,11 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-11-30)
 - The estimated loss is reported as a range. The lower end (`estimated_loss_rescored`) uses the dose-response
   measured after Percolator-type rescoring (mokapot; 10-30 % -> 0.97, >=30 % -> 0.65). The upper end
   (`estimated_loss`, unchanged) uses target-decoy competition on the Sage hyperscore. Command line, TSV and
   desktop application show both ends, with a note that losses before the spectra are recorded are not included.
 - SEVERE advice: Percolator-type rescoring recovers part of the affected spectra.
+- README: quick start, how to open the Windows release, and the RNA/DNA call described with its check in projects
+  of known composition.
+- `paper/`: code and tables for the revised article (Tables S11-S13): RNA/DNA call in projects of known composition
+  (`type_validation.py`), the 0.1-2 % band and absolute vs relative intensity (`low_band*.py`,
+  `absolute_intensity.py`), rescoring with mokapot and loss of distinct peptides (`rescoring_*.py`), and the controlled
+  protocol comparison of PXD008289 (`potel_*.py`). Tables S1-S10 are unchanged.
 
 ## 0.3.0 (2026-11-16)
 - Desktop application (`nucleoqc-gui`, `nucleoqc --gui` or `python -m nucleoqc.gui`): add files, folders or PRIDE

@@ -12,7 +12,7 @@ You do **not** need to download the files of this repository to use nucleoqc. Pi
 
 | I want… | Do this |
 |---|---|
-| The desktop app on Windows, no Python | Download [**nucleoqc-0.3.0-windows.zip**](https://github.com/Enso-bio/nucleoqc/releases/download/v0.3.0/nucleoqc-0.3.0-windows.zip), right-click it → **Extract All**, then double-click `nucleoqc.exe` in the extracted `nucleoqc` folder (opening it from inside the zip fails with "Failed to load Python DLL") |
+| The desktop app on Windows, no Python | Download [**nucleoqc-0.4.0-windows.zip**](https://github.com/Enso-bio/nucleoqc/releases/download/v0.4.0/nucleoqc-0.4.0-windows.zip), right-click it → **Extract All**, then double-click `nucleoqc.exe` in the extracted `nucleoqc` folder (opening it from inside the zip fails with "Failed to load Python DLL") |
 | The app or the command line with Python (any OS) | `pip install git+https://github.com/Enso-bio/nucleoqc`, then `nucleoqc-gui` (app) or `nucleoqc yourfile.mzML` (command line) |
 
 ### What is in this repository
@@ -28,7 +28,7 @@ You do **not** need to download the files of this repository to use nucleoqc. Pi
 
 ## Installation
 
-**Windows, without Python:** download `nucleoqc-0.3.0-windows.zip` from the [Releases](https://github.com/Enso-bio/nucleoqc/releases) page, right-click it → **Extract All**, and double-click `nucleoqc.exe` inside the extracted `nucleoqc` folder. Do not run it from inside the zip: Windows then copies only the .exe and the program stops with "Failed to load Python DLL". The program is not digitally signed, so Windows SmartScreen may show "Windows protected your PC": click **More info → Run anyway**. Computers with Smart App Control or institutional application-control policies may block it; on those, install with pip as below.
+**Windows, without Python:** download `nucleoqc-0.4.0-windows.zip` from the [Releases](https://github.com/Enso-bio/nucleoqc/releases) page, right-click it → **Extract All**, and double-click `nucleoqc.exe` inside the extracted `nucleoqc` folder. Do not run it from inside the zip: Windows then copies only the .exe and the program stops with "Failed to load Python DLL". The program is not digitally signed, so Windows SmartScreen may show "Windows protected your PC": click **More info → Run anyway**. Computers with Smart App Control or institutional application-control policies may block it; on those, install with pip as below.
 
 **With Python (Windows, macOS, Linux):**
 

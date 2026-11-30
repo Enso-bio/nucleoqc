@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use nucleoqc, please cite the article below (preferred citation)."
 type: software
 title: "nucleoqc: quality control for co-isolated nucleic acid in proteomics MS2 spectra"
-version: 0.3.0
-date-released: 2026-11-16
+version: 0.4.0
+date-released: 2026-11-30
 license: MIT
 repository-code: "https://github.com/Enso-bio/nucleoqc"
 keywords:
