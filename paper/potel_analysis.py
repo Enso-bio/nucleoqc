@@ -46,7 +46,8 @@ for p in ORDER:
                           reason=a['reason'], cov136=a['coverage_136'], hires=a['resolution_score'], ppm=a['ppm'], nb10=a['nb10'],
                           nb30=a['nb30'], nb2=a['nb2'], verdict_nucleoqc=a['verdict'], type=a['type'], rna_fragments=a['rna_fragments'],
                           dna_fragments=a['dna_fragments'], estimated_loss_nucleoqc=a['estimated_loss'], identified_MaxQuant=a['id_rate_maxquant'],
-                          n_ms2_precursor_below_2750Da=int(u.sum()), nb10_restricted=n10 if ok else np.nan, nb2_restricted=n2 if ok else np.nan))
+                          n_ms2_precursor_below_2750Da=int(u.sum()), nb10_restricted=n10 if ok else np.nan, nb2_restricted=n2 if ok else np.nan,
+                          identified_MaxQuant_restricted=v[u, 3].mean()))
         print('   %-34s %-34s %6.2f %8s %5.1f%% %8s %8s %7s %7.1f%%'
               % (NAME[p], a['run'][:34], float(a['coverage_136']), a['verdict'][:8], 100 * float(a['nb10']),
                  ('%.1f%%' % (100 * n10)) if ok else '-', ('%.1f%%' % (100 * n2)) if ok else '-', a['type'], 100 * float(a['id_rate_maxquant'])))
@@ -129,10 +130,20 @@ def loss(k):
     return lost / (v[:, 3].sum() + lost)
 
 
-print('\n   Within-run loss (Equation 1, MaxQuant) against the gain between protocols')
+def id_restricted(k):
+    v = E[k][usable(E[k])]
+    return v[:, 3].mean()
+
+
+print('\n   Within-run loss (Equation 1, MaxQuant) against the gain between protocols. The loss is computed on spectra with')
+print('   precursor mass < %d Da, so the identification rates are given on the same spectra (restricted) and, for reference,' % MMAX)
+print('   on all MS2 spectra of the run (MaxQuant summary).')
 for org, a, b in (('Human', 'Std protocol', 'Opt protocol'), ('Ecoli', 'std+prec', 'opt')):
     la = [loss(k) for k in measurable if prot[k][1] == a]; lb = [loss(k) for k in measurable if prot[k][1] == b]
-    ia, ib = np.median(np.array(res[a])[:, 2]), np.median(np.array(res[b])[:, 2])
-    print('   %s: median loss %.1f %% (%s) and %.1f %% (%s); identifications with the optimised protocol %+.0f %% (relative) '
-          '-> the within-run loss explains ~%.0f %% of the difference'
-          % (org, 100 * np.median(la), a, 100 * np.median(lb), b, 100 * (ib / ia - 1), 100 * (np.median(la) - np.median(lb)) / (1 - ia / ib)))
+    for label, ia, ib in (('restricted', np.median([id_restricted(k) for k in measurable if prot[k][1] == a]),
+                           np.median([id_restricted(k) for k in measurable if prot[k][1] == b])),
+                          ('all MS2', np.median(np.array(res[a])[:, 2]), np.median(np.array(res[b])[:, 2]))):
+        print('   %s, %-10s: median loss %.1f %% (%s) and %.1f %% (%s); identified %.1f %% vs %.1f %% (%+.0f %% relative) '
+              '-> the within-run loss corresponds to ~%.0f %% of the difference'
+              % (org, label, 100 * np.median(la), a, 100 * np.median(lb), b, 100 * ia, 100 * ib, 100 * (ib / ia - 1),
+                 100 * (np.median(la) - np.median(lb)) / (1 - ia / ib)))
