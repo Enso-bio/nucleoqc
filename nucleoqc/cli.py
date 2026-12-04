@@ -15,8 +15,9 @@ import sys
 import numpy as np
 from . import __version__, reading, metrics
 
-CITATION = ('Torres Alegre EO, Mora Jimenez DE. Co-isolated nucleic acid in public proteomics data: prevalence, '
-            'association with peptide identification, and a quality-control tool. 2026.')
+CITATION = ('Torres Alegre EO, Mora Jimenez DE. Nucleic acid contamination in public proteomics data: prevalence, '
+            'association with peptide identification, and the nucleoqc quality-control tool. '
+            'Manuscript in preparation, 2026.')
 
 COLS = ['source', 'file', 'verdict', 'nb10', 'nb30', 'nb2', 'estimated_loss', 'estimated_loss_rescored', 'pride_percentile', 'n', 'valid',
         'reason', 'type', 'rna_fragments', 'dna_fragments', 'ppm', 'cov136', 'hires', 'A2', 'G2', 'C2', 'U2', 'ribose2']
