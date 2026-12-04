@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Impact of MS3 spectra on nb10 (reviewer check). atlas.py and nucleoqc <= 0.2.0 read every spectrum with ms level
+"""Impact of MS3 spectra on nb10. atlas.py and nucleoqc <= 0.2.0 read every spectrum with ms level
 >= 2, so SPS-MS3 reporter scans were counted as MS2. Re-reads the same three 4 MB chunks of every valid mzML file
 of the atlas and measures nb10 with nucleoqc counting MS2 only and MS2 + MS3 (both with the corrected peak search).
 Usage (from this folder, with nucleoqc installed): python ms3_impact.py  -> ms3_impact.tsv, ms3_impact_results.txt"""

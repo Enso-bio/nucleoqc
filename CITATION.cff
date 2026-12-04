@@ -21,7 +21,7 @@ authors:
     affiliation: University of Notre Dame
 preferred-citation:
   type: article
-  title: "Co-isolated nucleic acid in public proteomics data: prevalence, association with peptide identification, and a quality-control tool"
+  title: "Nucleic acid contamination in public proteomics data: prevalence, association with peptide identification, and the nucleoqc quality-control tool"
   authors:
     - family-names: Torres Alegre
       given-names: Enso Onill

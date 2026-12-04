@@ -8,7 +8,7 @@
 - SEVERE advice: Percolator-type rescoring recovers part of the affected spectra.
 - README: quick start, how to open the Windows release, and the RNA/DNA call described with its check in projects
   of known composition.
-- `paper/`: code and tables for the revised article (Tables S11-S13): RNA/DNA call in projects of known composition
+- `paper/`: code and tables for the article (Tables S11-S13): RNA/DNA call in projects of known composition
   (`type_validation.py`), the 0.1-2 % band and absolute vs relative intensity (`low_band*.py`,
   `absolute_intensity.py`), rescoring with mokapot and loss of distinct peptides (`rescoring_*.py`), and the controlled
   protocol comparison of PXD008289 (`potel_*.py`). Tables S1-S10 are unchanged.

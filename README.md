@@ -2,7 +2,7 @@
 
 Quality control for proteomics: detects **co-isolated nucleic acid** in MS2 spectra, estimates its effect on peptide identification, gives a tentative RNA/DNA call, and flags runs whose sample preparation should be revised.
 
-When a lysate retains DNA or RNA, fragments co-elute with peptides, are co-isolated in the precursor window and release nucleobase ions (adenine 136.0618, guanine 152.0567) in the MS2 spectra. Detection by nucleic-acid marker ions was introduced by Potel et al. (2018, *Mol Cell Proteomics*). In a random sample of evaluable PRIDE projects, about 8 % show it without an experimental reason. Spectra with intense nucleobase ions are identified less often, and in the most contaminated files the estimated identification deficit reaches 25–69 % depending on adjustment. None of the search strategies we tested (removing the peaks, chimeric, wide-window and open search) recovered it, so it is best caught **in the first runs** and fixed in the sample.
+When a lysate retains DNA or RNA, fragments co-elute with peptides, are co-isolated in the precursor window and release nucleobase ions (adenine 136.0618, guanine 152.0567) in the MS2 spectra. Detection by nucleic-acid marker ions was introduced by Potel et al. (2018, *Mol Cell Proteomics*). In a random sample of evaluable PRIDE projects, about 8 % show it without an experimental reason. Spectra with intense nucleobase ions are identified less often, and in the most contaminated files the estimated identification deficit reaches 25–69 % depending on adjustment. Percolator-type rescoring recovered part of it, but none of the other search strategies we tested (removing the peaks, chimeric, wide-window and open search) did, so it is best caught **in the first runs** and fixed in the sample.
 
 `nucleoqc` does not identify peptides and needs no database. It reads 12 MB per file and takes seconds.
 
@@ -131,9 +131,9 @@ The loss is reported as a range. The upper end uses the ratios above, from targe
 
 If you use nucleoqc, please cite the article:
 
-> Torres Alegre EO, Mora Jimenez DE. Co-isolated nucleic acid in public proteomics data: prevalence, association with peptide identification, and a quality-control tool. 2026.
+> Torres Alegre EO, Mora Jimenez DE. Nucleic acid contamination in public proteomics data: prevalence, association with peptide identification, and the nucleoqc quality-control tool. Manuscript in preparation, 2026.
 
-GitHub's **Cite this repository** button (from [CITATION.cff](CITATION.cff)) gives this reference in APA and BibTeX. `nucleoqc --cite` prints it too. Please cite the article rather than this repository; if you need to record the exact version, mention the release tag (for example v0.2.1).
+GitHub's **Cite this repository** button (from [CITATION.cff](CITATION.cff)) gives this reference in APA and BibTeX. `nucleoqc --cite` prints it too. Please cite the article rather than this repository; if you need to record the exact version, mention the release tag (for example v0.4.0).
 
 ## Reproducing the paper
 
