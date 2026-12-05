@@ -40,6 +40,19 @@ sheets['S10_ion_panel_RNA_DNA'] = (rd('table_s10.tsv'), 'Extended ion panel in t
 sheets['S11_RNA_DNA_known'] = (rd('table_s11.tsv'), 'RNA/DNA call of nucleoqc in PRIDE projects whose nucleic acid is known by design (type_validation.py): up to six files per project; expected = RNA, DNA (reconstituted complexes), DNA (probe pull-down), cellular chromatin or nucleotide only; call = nucleoqc type for valid files.')
 sheets['S12_rescoring'] = (rd('table_s12.tsv'), 'Rescoring of the Sage searches with mokapot (rescoring_search.py, rescoring_analysis.py): identification rates of all spectra (id_total), of spectra with nucleobase >=10 % (id_nb) and expected from neighbours (id_expected_nb) with hyperscore target-decoy competition, with mokapot, and with mokapot without matched intensity; loss of PSMs and of distinct peptides (Good-Turing) per contaminated file.')
 sheets['S13_PXD008289_protocols'] = (rd('table_s13.tsv'), 'Controlled protocol comparison of Potel et al. 2018 (PXD008289; potel_measure.py, potel_analysis.py): nucleobase metrics from the deposited Andromeda peak lists and MaxQuant identification rate per run; restricted = spectra with precursor mass < 2750 Da, whose scan range always included m/z 136; standard E. coli runs start at m/z 160 and cannot be measured.')
+S14_COLS = ['source', 'project', 'year', 'instrument', 'title', 'file', 'format', 'file_MB', 'acquisition', 'isolation_width',
+            'distinct_pmz', 'median_peaks', 'n_ms2', 'valid', 'reason', 'cov136', 'hires', 'hires_nearest', 'nb10', 'nb2',
+            'null_nb10', 'type', 'rna_fragments', 'dna_fragments']
+sv = rd('dia_survey.tsv')
+sv.insert(0, 'source', 'survey')
+fu = rd('dia_followup.tsv')
+meta = sv.drop_duplicates('project').set_index('project')
+fu['source'] = fu['part'].map({'resolution': 'follow-up: resolution test', 'same project': 'follow-up: same project'})
+for c in ('year', 'instrument', 'title'):
+    fu[c] = fu['project'].map(meta[c])
+fu['valid'] = (fu['reason'].isna() & fu['n_ms2'].notna()).map(str)
+sheets['S14_DIA_survey'] = (pd.concat([sv, fu], ignore_index=True).reindex(columns=S14_COLS), 'nucleoqc in data-independent acquisition (dia_survey.py, dia_followup.py; Supplementary Note S4): files of PRIDE projects found by DIA keywords, measured with nucleoqc v0.4.0 unchanged. acquisition = DIA if median isolation window >= 4 Th (mzML) or <= 5 % distinct precursor m/z; null_nb10 = same metric 0.37 Th above adenine and guanine (random-match control); hires_nearest = resolution test with the peak nearest to each reference ion; follow-up rows re-measure files that failed the resolution test and add files of the projects with a contaminated DIA file.')
+
 with pd.ExcelWriter('Supplementary_Tables.xlsx') as w:
     pd.DataFrame({'sheet': list(sheets), 'description': [v[1] for v in sheets.values()], 'rows': [len(v[0]) for v in sheets.values()]}).to_excel(w, sheet_name='README', index=False)
     for k, (df, _) in sheets.items():
